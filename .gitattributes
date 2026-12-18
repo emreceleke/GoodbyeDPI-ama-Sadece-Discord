@@ -1,0 +1,6 @@
+*.cmd -text
+*.txt -text
+*.md text eol=lf
+*.sys binary
+*.dll binary
+*.exe binary
