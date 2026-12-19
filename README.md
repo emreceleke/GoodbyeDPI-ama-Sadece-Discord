@@ -1,4 +1,4 @@
-﻿# Sadece Discord için GoodbyeDPI
+# Sadece Discord için GoodbyeDPI
 
 **Hizmeti bir kez kurmanız yeterli.** Windows her açıldığında hizmet otomatik başlar. Uygulamayı tekrar açmanız gerekmez.
 

@@ -4,12 +4,13 @@ $asm=[Reflection.Assembly]::LoadFile((Resolve-Path 'dist\Sadece Discord için Go
 $type=$asm.GetType('Portable')
 $ui=[Activator]::CreateInstance($type)
 $w=$ui.win
+if(!$w.FindName('version').IsEnabled){throw 'Profile link disabled'}
 $flags=[Reflection.BindingFlags]'NonPublic,Instance'
 $root=$w.Content
 function Snapshot($name){
- $size=[System.Windows.Size]::new(392,456)
+ $size=[System.Windows.Size]::new(392,452)
  $root.Measure($size);$root.Arrange([Windows.Rect]::new($size));$root.UpdateLayout()
- $bmp=[System.Windows.Media.Imaging.RenderTargetBitmap]::new(392,456,96,96,[System.Windows.Media.PixelFormats]::Pbgra32)
+ $bmp=[System.Windows.Media.Imaging.RenderTargetBitmap]::new(392,452,96,96,[System.Windows.Media.PixelFormats]::Pbgra32)
  $bmp.Render($root)
  $png=[Windows.Media.Imaging.PngBitmapEncoder]::new()
  $png.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($bmp))
