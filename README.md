@@ -2,7 +2,7 @@
 
 DPI ve DNS ayarlarını yalnızca Discord bağlantılarına uygular. Diğer sitelerin trafiğini yönlendirmez.
 
-**[Windows x64 için indir](https://github.com/emreceleke/Sadece-Discord-icin-GoodbyeDPI/releases/latest)**
+**[EXE indir](https://github.com/emreceleke/Sadece-Discord-icin-GoodbyeDPI/releases/latest/download/Sadece-Discord-icin-GoodbyeDPI.exe)** · **[CMD indir](https://github.com/emreceleke/Sadece-Discord-icin-GoodbyeDPI/releases/download/sadece-discord-v1.0-r2/Sadece-Discord-icin-GoodbyeDPI-1.0-win-x64.zip)** (ZIP) · Windows x64
 
 ![Uygulama ekranı](portable/preview.png)
 
