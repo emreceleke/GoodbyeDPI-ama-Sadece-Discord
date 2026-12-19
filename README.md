@@ -1,32 +1,35 @@
-# GoodbyeDPI ama Sadece Discord
+# GoodbyeDPI ama sadece Discord
 
-Windows x64 için Discord bağlantı profillerini dener. Seçtiğiniz profili Windows açılışında çalışan bir servis olarak kurar.
+Windows x64 için Discord bağlantısını kontrol eden, çalışan profilleri deneyip seçtiğiniz profili Windows hizmeti olarak kuran taşınabilir uygulama.
 
-**[Windows x64 için ZIP indir](https://github.com/emreceleke/GoodbyeDPI-ama-Sadece-Discord/releases/latest)** · [Kullanım kılavuzu](readme.txt)
+**[Portable 1.0 indir](https://github.com/emreceleke/GoodbyeDPI-ama-Sadece-Discord/releases/tag/portable-v1.0)** · [Kullanım kılavuzu](readme.txt)
 
-## Kurulum
+![GoodbyeDPI ama sadece Discord 1.0 arayüzü](portable/preview.png)
 
-1. Sürüm sayfasındaki hazır ZIP paketini kalıcı bir klasöre çıkarın.
-2. `Discord.cmd` dosyasına sağ tıklayıp **Yönetici olarak çalıştır** seçeneğini kullanın.
-3. **1** ile profilleri deneyin. Öneriyi kabul etmek için **E**, sonraki profil için **S**, vazgeçmek için **H** yazın.
+## Kullanım
 
-Kurulum varsa mevcut GoodbyeDPI servisini kaldırır. İptal ederseniz önceki servisi geri yüklemeyi dener. Test sırasında pencereyi kapatmayın. Kurulumdan sonra klasörü taşımayın.
+1. Sürüm sayfasından tek EXE’yi indirin veya ZIP’i açıp **GoodbyeDPI ama sadece Discord.exe** dosyasını çalıştırın. Bağlantı kontrolü otomatik başlar.
+2. Kurulum için sol alttaki **Yönetici olarak başlatın** düğmesine tıklayın.
+3. **Profilleri dene ve hizmeti kur** düğmesiyle kurulumu başlatın. Klasör oluşturma ve profil seçimini onaylayın.
 
-## Menü
+Kurulum varsa mevcut GoodbyeDPI hizmetini kaldırır ve bağlantıyı geçici olarak kesebilir. İptal ederseniz önceki hizmeti geri yüklemeyi dener. Test sırasında pencereyi kapatmayın.
 
-| Seçim | İşlem |
-| --- | --- |
-| 1 | Profilleri dene ve seçilen profili kur |
-| 2 | Servisi, DNS kurallarını ve Discord erişimini kontrol et |
-| 3 | Onayla birlikte kayıtlı GoodbyeDPI servisini ve aracın Discord DNS kurallarını kaldır |
-| 0 | Çık |
+Hizmet dosyaları `C:\Program Files\Discord-Servis` içine kopyalanır. Windows açıldığında hizmet kendiliğinden başlar. ZIP ve çıkardığınız klasörü silebilirsiniz. Arayüzü tekrar kullanmak için EXE’yi saklayın.
 
-## Bağlantı ve DNS
+Kaldırma düğmesi, onayınızla kayıtlı GoodbyeDPI hizmetini ve bu aracın DNS kurallarını kaldırır. Program dosyaları yerinde kalır.
 
-[Alan adı listesi](discord-only.txt) Discord için kullanılan 12 alan adını içerir. Windows DNS kuralları bu adlar ve alt alanları için Google DNS (8.8.8.8) kullanır. Ağ kartının DNS ayarları değişmez. Kendi DNS çözümleyicisini kullanan uygulamalar bu kuralları atlayabilir.
+## Bağlantı kontrolü
 
-Kontrol sırasında Discord API ve avatar erişimi, ağ geçidi ve medya sunucusuyla TLS bağlantısı sınanır. Karşılaştırma için X üzerinden örnek bir görsel indirilir. Bu testler sesli görüşmeyi veya oturum açmayı doğrulamaz.
+Durum satırı Discord API, ağ geçidi, avatar CDN’i ve güncelleme sunucusunu kontrol eder. Her adresin sonucunu görmek için satırın üzerine gelin. Yeniden denemek için tıklayın. Bu testler kullanıcı oturumunu ve sesli görüşmeyi sınamaz.
+
+[Discord listesi](discord-only.txt) için Windows DNS kuralları Google DNS (8.8.8.8) kullanır. Ağ kartının DNS ayarları değişmez. Kendi DNS çözümleyicisini kullanan uygulamalar bu kuralları atlayabilir.
+
+## Gereksinimler ve derleme
+
+Windows x64, .NET Framework 4.8, Windows PowerShell ve curl gerekir. EXE gerekli GoodbyeDPI bileşenlerini içerir. ZIP içindeki `Discord.cmd` ayrı bir komut satırı arayüzü sunar.
+
+Kaynak koddan derlemek için Windows üzerinde .NET SDK ile depo kökünde PowerShell üzerinden `.\portable\build.ps1` çalıştırın. Çıktılar `dist` klasörüne yazılır.
 
 ## Kaynaklar
 
-Bu bağımsız kurulum aracı [GoodbyeDPI Turkey](https://github.com/cagritaskn/GoodbyeDPI-Turkey), [GoodbyeDPI 0.2.3rc3](https://github.com/ValdikSS/GoodbyeDPI/tree/0.2.3rc3) ve [WinDivert](https://github.com/basil00/WinDivert) bileşenlerini kullanır. [Bileşen lisansları](licenses/)
+[GoodbyeDPI Turkey](https://github.com/cagritaskn/GoodbyeDPI-Turkey) · [GoodbyeDPI 0.2.3rc3](https://github.com/ValdikSS/GoodbyeDPI/tree/0.2.3rc3) · [WinDivert](https://github.com/basil00/WinDivert) · [Bileşen lisansları](licenses/)

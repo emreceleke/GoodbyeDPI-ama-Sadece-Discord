@@ -1,31 +1,33 @@
-﻿GoodbyeDPI ama Sadece Discord
-=============================
+﻿GoodbyeDPI ama sadece Discord | Portable 1.0
+Windows x64 • .NET Framework 4.8
 
-Windows x64 için Discord bağlantı profillerini dener. Yalnızca listedeki
-Discord alan adları ve alt alanları için Google DNS (8.8.8.8) kullanır.
-Ağ kartının DNS ayarlarını değiştirmez.
+GoodbyeDPI ama sadece Discord.exe dosyasını açın. Bağlantı kontrolü
+otomatik başlar. Ayrıntıları görmek için durum satırının üzerine gelin.
 
-Başlarken
-Klasörü kalıcı bir yere koyun. Discord.cmd dosyasına sağ tıklayıp
-“Yönetici olarak çalıştır”ı seçin. Kurulumdan sonra klasörü taşımayın.
+Kurulum
+1. Sol alttaki “Yönetici olarak başlatın” düğmesine tıklayın.
+2. “Profilleri dene ve hizmeti kur” seçeneğini kullanın.
+3. Klasör oluşturma ve profil seçimi için verilen bilgileri okuyup onaylayın.
 
-1  Kurulum
-   Varsa eski GoodbyeDPI servisini kaldırır ve profilleri dener.
-   E ile önerilen profili kurun, S ile sonrakini deneyin, H ile vazgeçin.
-   İptal ederseniz önceki servis geri yüklenir. Test sırasında pencereyi
-   kapatmayın. Kurulan servis Windows ile otomatik başlar.
+Kurucu C:\Program Files\Discord-Servis klasörüne gerekli dosyaları kopyalar.
+Mevcut GoodbyeDPI hizmetini kaldırıp profilleri dener. Deneme sırasında
+pencereyi kapatmayın. İptal ederseniz önceki hizmeti geri yüklemeyi dener.
+Yeni hizmet Windows ile başlar. Kurulumdan sonra ZIP ve çıkarılan klasör
+silinebilir. Arayüzü tekrar kullanmak için EXE dosyasını saklayabilirsiniz.
 
-2  Kontrol
-   Servisi, DNS kurallarını ve Discord erişimini kontrol eder.
-   Karşılaştırma için X üzerinden bir örnek görsel indirir.
+Kaldırma
+EXE'yi yönetici olarak çalıştırıp kaldırma düğmesine tıklayın.
+Hizmet ve aracın eklediği DNS kuralları kaldırılır. Program dosyaları kalır.
 
-3  Kaldırma
-   Onayınızla kayıtlı GoodbyeDPI servisini ve aracın DNS kurallarını kaldırır.
+Alternatif olarak Discord.cmd dosyasını yönetici olarak açabilirsiniz.
+1 kurulum, 2 kontrol, 3 kaldırma, 0 çıkış içindir.
 
-Her işlemden sonra menüye dönersiniz. Çıkmak için 0 seçin.
+Listelenen Discord alan adları ve alt alanları için Google DNS (8.8.8.8)
+kullanılır. Ağ kartının DNS ayarları değişmez.
 
-Kaynaklar ve lisanslar
+Kaynaklar
+https://github.com/emreceleke/GoodbyeDPI-ama-Sadece-Discord
 https://github.com/cagritaskn/GoodbyeDPI-Turkey
 https://github.com/ValdikSS/GoodbyeDPI
 https://github.com/basil00/WinDivert
-Lisans metinleri licenses klasöründedir.
+Lisanslar licenses klasöründedir.

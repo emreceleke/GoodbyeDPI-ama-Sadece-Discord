@@ -10,8 +10,12 @@ exit /b %rc%
 $ErrorActionPreference='Stop'
 $root=Split-Path -LiteralPath $env:dcFile
 $admin=([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-$exe=Join-Path $root 'x86_64\goodbyedpi.exe'
-$list=Join-Path $root 'discord-only.txt'
+$programs=[Environment]::GetFolderPath('ProgramFiles')
+if(![Environment]::Is64BitOperatingSystem){throw 'Windows x64 gerekli.'}
+if(![Environment]::Is64BitProcess){$programs=$env:ProgramW6432}
+$installDir=Join-Path $programs 'Discord-Servis'
+$exe=Join-Path $installDir 'x86_64\goodbyedpi.exe'
+$list=Join-Path $installDir 'discord-only.txt'
 $curl="$env:SystemRoot\System32\curl.exe"
 $sc="$env:SystemRoot\System32\sc.exe"
 $tag='GoodbyeDPI.DiscordOnly.v1'
@@ -63,17 +67,46 @@ function Test-Access {
 }
 function Get-Svc {Get-CimInstance Win32_Service -Filter "Name='GoodbyeDPI'"}
 
-function Check-Files {
+function Check-Files($base=$root) {
  $hashes=@{
   'x86_64\goodbyedpi.exe'='8D412B094BB9C137FF25BA9A794D1122ECC84BB776DEBFF6C249723A13CC31CD'
   'x86_64\WinDivert.dll'='6110BFA44667405179C3E15E12AF1B62037E447ED59B054B19042032995E6C7E'
   'x86_64\WinDivert64.sys'='E69B5BA3F0CD6CFB2983E442636E7F0B342B61B15264B0328317D4559C82CF50'
  }
  foreach($k in $hashes.Keys){
-  if(([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes((Join-Path $root $k)))).Replace('-','')) -ne $hashes[$k]){throw "Paket dosyası farklı: $k"}
+  if(([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes((Join-Path $base $k)))).Replace('-','')) -ne $hashes[$k]){throw "Paket dosyası farklı: $k"}
  }
- if(Compare-Object $domains @(Get-Content -LiteralPath $list)){throw 'Özgün discord-only.txt gerekli.'}
+ if(Compare-Object $domains @(Get-Content -LiteralPath (Join-Path $base 'discord-only.txt'))){throw 'Özgün discord-only.txt gerekli.'}
  if(!(Test-Path -LiteralPath $curl)){throw 'Windows curl.exe eksik.'}
+}
+function Install-Files {
+ Write-Host "Kurulum klasörü: $installDir" -ForegroundColor Cyan
+ Write-Host 'Klasör yoksa oluşturulacak. Hizmet ve Discord listesi bu klasörden çalışacak.'
+ $items=@('x86_64\goodbyedpi.exe','x86_64\WinDivert.dll','x86_64\WinDivert64.sys','discord-only.txt','Discord.cmd','readme.txt','licenses\LICENSE-getline.txt','licenses\LICENSE-goodbyedpi.txt','licenses\LICENSE-uthash.txt','licenses\LICENSE-windivert.txt')
+ foreach($rel in $items){
+  if(!(Test-Path -LiteralPath (Join-Path $root $rel) -PathType Leaf)){throw "Paket eksik: $rel"}
+ }
+ foreach($dir in @($installDir,(Join-Path $installDir 'x86_64'),(Join-Path $installDir 'licenses'))){
+  if(!(Test-Path -LiteralPath $dir)){[void][IO.Directory]::CreateDirectory($dir)}
+  if([IO.File]::GetAttributes($dir) -band [IO.FileAttributes]::ReparsePoint){throw "Bağlantılı klasör kullanılamıyor: $dir"}
+ }
+ foreach($rel in $items){
+  $src=Join-Path $root $rel
+  $dest=Join-Path $installDir $rel
+  if(Test-Path -LiteralPath $dest){
+   if([IO.File]::GetAttributes($dest) -band [IO.FileAttributes]::ReparsePoint){throw "Bağlantılı dosya: $dest"}
+   if($src -eq $dest){continue}
+   if([Convert]::ToBase64String([IO.File]::ReadAllBytes($src)) -eq [Convert]::ToBase64String([IO.File]::ReadAllBytes($dest))){continue}
+   if($rel -like 'x86_64\*' -or $rel -eq 'discord-only.txt'){throw "Mevcut dosyanın içeriği farklı: $dest"}
+  }
+  $tmp=Join-Path (Split-Path -LiteralPath $dest) ([IO.Path]::GetRandomFileName())
+  try{
+   [IO.File]::Copy($src,$tmp,$false)
+   if([IO.File]::Exists($dest)){[IO.File]::Replace($tmp,$dest,[NullString]::Value)}else{[IO.File]::Move($tmp,$dest)}
+  }finally{if([IO.File]::Exists($tmp)){[IO.File]::Delete($tmp)}}
+ }
+ Check-Files $installDir
+ Write-Host 'Program dosyaları doğrulandı.' -ForegroundColor Green
 }
 function New-Profile($name,$flags){
  $params=$flags+' --blacklist "'+$list+'"'
@@ -102,6 +135,7 @@ function Show-Status {
    Write-Host "Profil: $($profile.Title) ($flags)"
    Write-Host "Program: $activeExe"
    Write-Host "Liste: $activeList"
+   if($activeExe -ne $exe -or $activeList -ne $list){Write-Warning "Hizmet bu klasöre bağlı. Silmeden önce 1 ile $installDir konumuna kurun."}
    if(!(Test-Path -LiteralPath $activeExe -PathType Leaf)){$issues+='Servis programı bulunamadı'}
    try{
     $names=@(Get-Content -LiteralPath $activeList -ErrorAction Stop | ForEach-Object {$_.Trim()} | Where-Object {$_})
@@ -175,11 +209,12 @@ function Install-Discord {
  if($old){
   if($old.StartName -ne 'LocalSystem' -or $old.State -notin 'Running','Stopped' -or $old.PathName -notmatch '^(?:"([^"]+\\goodbyedpi\.exe)"|([^"]+?\\goodbyedpi\.exe))(?:\s|$)'){throw 'Mevcut hizmet standart GoodbyeDPI değil. Değişiklik yapılmadı.'}
   $priorExe=if($Matches[1]){$Matches[1]}else{$Matches[2]}
-  if(!(Test-Path -LiteralPath $priorExe)){throw 'Önceki hizmetin programı bulunamadı. Geri yükleme mümkün değil.'}
+  if(!(Test-Path -LiteralPath $priorExe)){if($old.State -ne 'Stopped'){throw 'Çalışan hizmetin dosyası bulunamadı.'};Write-Warning 'Eski program silinmiş. İptal durumunda yalnızca eski hizmet kaydı geri alınabilir.'}
   $reg=Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\GoodbyeDPI
   if($reg.DependOnService -or $reg.FailureActions -or $reg.Type -ne 16){throw 'Özel hizmet ayarları bulundu. Hizmet korunuyor.'}
  }
  if(Get-Process goodbyedpi -ErrorAction SilentlyContinue | Where-Object {$_.Id -ne $old.ProcessId}){throw 'Elle başlatılan GoodbyeDPI penceresini kapatın.'}
+ Install-Files
  $script:installPath=$null
  $done=$false
  $good=@()
@@ -213,6 +248,8 @@ function Install-Discord {
    Start-Dpi
    if((Get-Svc).StartMode -ne 'Auto' -or !(Test-Access)){throw 'Son servis kontrolü başarısız.'}
    $done=$true
+   Write-Host "Hizmet konumu: $exe"
+   if($root -ne $installDir){Write-Host "ZIP ve çıkardığınız klasör artık silinebilir. Yönetim için $installDir\Discord.cmd dosyasını kullanın."}
    Write-Host "Kuruldu: $($p.Title). Windows ile otomatik çalışacak." -ForegroundColor Green
    return
   }
@@ -221,13 +258,13 @@ function Install-Discord {
  }
 }
 try{
- Write-Host 'GoodbyeDPI 0.2.3rc3 | Windows x64'
+ Write-Host 'Sürüm 1.1.0 | GoodbyeDPI 0.2.3rc3 | Windows x64'
  if($env:dcMode -eq 'check'){Show-Status;exit 0}
  if($env:dcMode -eq 'verify'){Check-Files;Write-Host 'Paket doğrulandı.';exit 0}
  while($true){
   Write-Host ''
-  Write-Host 'GoodbyeDPI ama Sadece Discord' -ForegroundColor Cyan
-  Write-Host '1  Profilleri dene ve otomatik servis kur'
+  Write-Host 'GoodbyeDPI ama sadece Discord' -ForegroundColor Cyan
+  Write-Host "1  Profilleri dene ve hizmet kur ($installDir)"
   Write-Host '2  Servisi, DNS ayarlarını ve bağlantıyı kontrol et'
   Write-Host '3  GoodbyeDPI servisini ve Discord DNS kurallarını kaldır'
   Write-Host '0  Çıkış'

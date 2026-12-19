@@ -1,0 +1,95 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="GoodbyeDPI ama sadece Discord" Width="392" Height="456" WindowStartupLocation="CenterScreen"
+ WindowStyle="None" ResizeMode="CanMinimize" Background="#0C111B" Foreground="#F1F5FC"
+ FontFamily="Segoe UI" FontSize="14" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="ToolTip">
+   <Setter Property="MaxWidth" Value="325"/><Setter Property="Foreground" Value="#EDF2FC"/>
+   <Setter Property="Background" Value="#202B3C"/><Setter Property="BorderBrush" Value="#394863"/>
+   <Setter Property="FontSize" Value="13"/><Setter Property="Padding" Value="12,9"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToolTip">
+   <Border CornerRadius="8" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" BorderThickness="1" Padding="{TemplateBinding Padding}"><TextBlock Text="{TemplateBinding Content}" TextWrapping="Wrap" LineHeight="19"/></Border>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Button" x:Key="base">
+   <Setter Property="Foreground" Value="#E5ECFA"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/><Setter Property="ToolTipService.InitialShowDelay" Value="270"/>
+   <Setter Property="ToolTipService.ShowDuration" Value="18000"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="surface" CornerRadius="14" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="Background" Value="#1A263A"/><Setter TargetName="surface" Property="BorderBrush" Value="#506B99"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="#8AAEFF"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="surface" Property="Background" Value="#213350"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="surface" Property="Opacity" Value="0.59"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="card" TargetType="Button" BasedOn="{StaticResource base}">
+   <Setter Property="Background" Value="#131C2A"/><Setter Property="BorderBrush" Value="#2A3A51"/>
+   <Setter Property="Height" Value="60"/><Setter Property="Padding" Value="17,0"/><Setter Property="Margin" Value="0,0,0,11"/>
+  </Style>
+  <Style x:Key="caption" TargetType="Button" BasedOn="{StaticResource base}">
+   <Setter Property="Width" Value="39"/><Setter Property="Height" Value="32"/><Setter Property="Foreground" Value="#B4C1D4"/>
+  </Style>
+  <Style TargetType="Path">
+   <Setter Property="StrokeThickness" Value="1.6"/><Setter Property="StrokeStartLineCap" Value="Round"/>
+   <Setter Property="StrokeEndLineCap" Value="Round"/><Setter Property="StrokeLineJoin" Value="Round"/>
+   <Setter Property="Stroke" Value="#A7C3FC"/><Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+ </Window.Resources>
+ <Border BorderThickness="1" BorderBrush="#283446" Background="#0C111B">
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="*"/><RowDefinition Height="57"/></Grid.RowDefinitions>
+  <Grid x:Name="bar" Background="#101722">
+   <StackPanel Orientation="Horizontal" Margin="15,0,0,0" VerticalAlignment="Center">
+    <Path Stroke="#94B7FF" StrokeThickness="2" Data="M1,9 L5,9 8,2 12,16 15,9 19,9"/>
+    <TextBlock Text="GoodbyeDPI ama sadece Discord" FontSize="13" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,5,0">
+    <Button x:Name="mini" Style="{StaticResource caption}" ToolTip="Simge durumuna küçült"><Path HorizontalAlignment="Center" Stroke="#BDCADF" StrokeThickness="1.2" Data="M1,5 L11,5"/></Button>
+    <Button x:Name="close" Style="{StaticResource caption}" ToolTip="Pencereyi kapat. Kurulu hizmet çalışmaya devam eder."><Path HorizontalAlignment="Center" Stroke="#BDCADF" StrokeThickness="1.2" Data="M1,1 L11,11 M11,1 L1,11"/></Button>
+   </StackPanel>
+  </Grid>
+  <Grid Grid.Row="1" Margin="18,0">
+   <StackPanel VerticalAlignment="Center" Margin="0,0,0,6">
+    <Button x:Name="status" Style="{StaticResource card}" Height="75" ToolTip="Dört Discord adresini şimdi yeniden kontrol et.">
+     <Grid>
+      <Grid Width="22" Height="22" HorizontalAlignment="Left"><Ellipse x:Name="halo" Fill="#FFB957" Opacity="0.16"/><Ellipse x:Name="light" Width="12" Height="12" Fill="#FFB957"/></Grid>
+      <StackPanel Margin="38,0,22,0">
+       <TextBlock Text="Discord Bağlantı Durumu" FontSize="13" Foreground="#B1BFD3"/>
+       <TextBlock x:Name="result" Text="Kontrol ediliyor…" FontWeight="SemiBold" FontSize="17" Margin="0,2,0,0"/>
+      </StackPanel>
+      <Path HorizontalAlignment="Right" Stroke="#91A4BF" Data="M16,7 A7,7 0 1 0 15,13 M16,2 L16,7 11,7"/>
+     </Grid>
+    </Button>
+    <Button x:Name="install" Style="{StaticResource card}" Background="#192E50" BorderBrush="#385B90">
+     <Grid>
+      <Path HorizontalAlignment="Left" Stroke="#9BCAFF" StrokeThickness="1.7" Data="M1,4 H5 M10,4 H20 M5,4 A2.5,2.5 0 1 1 10,4 A2.5,2.5 0 1 1 5,4 M1,11 H12 M17,11 H20 M12,11 A2.5,2.5 0 1 1 17,11 A2.5,2.5 0 1 1 12,11 M1,18 H4 M9,18 H20 M4,18 A2.5,2.5 0 1 1 9,18 A2.5,2.5 0 1 1 4,18"/>
+      <TextBlock Margin="38,0,0,0" Text="Profilleri dene ve hizmeti kur" FontWeight="SemiBold" VerticalAlignment="Center"/><Path HorizontalAlignment="Right" Stroke="#A6CAFF" Data="M2,2 L7,7 2,12"/>
+     </Grid>
+    </Button>
+    <Button x:Name="remove" Style="{StaticResource card}">
+     <Grid>
+      <Path HorizontalAlignment="Left" Stroke="#FC9FA9" Data="M2,5 L18,5 M7,5 L7,2 13,2 13,5 M4,5 L5,19 15,19 16,5 M8,9 L8,15 M12,9 L12,15"/>
+      <TextBlock Margin="38,0,0,0" Text="GoodbyeDPI servisini ve Discord DNS kurallarını kaldır" TextWrapping="Wrap" LineHeight="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+     </Grid>
+    </Button>
+   </StackPanel>
+   <TextBlock x:Name="note" Foreground="#A5B7D0" VerticalAlignment="Bottom" Margin="5,0,5,0" MinHeight="50" TextWrapping="Wrap" FontSize="12.5" LineHeight="17"/>
+  </Grid>
+  <Grid Grid.Row="2" Margin="18,0,18,8">
+   <Button x:Name="priv" Style="{StaticResource base}" Padding="7,8" HorizontalAlignment="Left">
+    <StackPanel Orientation="Horizontal">
+     <Ellipse x:Name="privLight" Width="10" Height="10" Fill="#FF6F7D" VerticalAlignment="Center"/>
+     <TextBlock x:Name="privLabel" Margin="10,0,0,0" FontSize="13" Foreground="#D0DAE8" Text="Yönetici olarak başlatın"/>
+    </StackPanel>
+   </Button>
+   <TextBlock Text="v1.0" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,6,0" FontSize="12" Foreground="#8394AC"/>
+  </Grid>
+ </Grid>
+ </Border>
+</Window>

@@ -4,3 +4,8 @@
 *.sys binary
 *.dll binary
 *.exe binary
+*.ico binary
+*.ps1 text eol=crlf
+*.xaml text eol=crlf
+*.cs text eol=crlf
+*.manifest text eol=crlf
