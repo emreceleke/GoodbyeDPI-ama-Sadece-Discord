@@ -11,24 +11,15 @@ try{
  dotnet $csc /nologo /langversion:latest /nostdlib+ /deterministic+ /optimize+ /platform:x64 /target:winexe /win32icon:portable\app.ico /win32manifest:portable\app.manifest "/out:dist\$title.exe" @refs @resources portable\App.cs
  if($LASTEXITCODE){throw 'Derleme başarısız.'}
  Add-Type -AssemblyName System.IO.Compression.FileSystem
- $path=Join-Path (Resolve-Path dist) 'Sadece-Discord-icin-GoodbyeDPI-1.0-win-x64.zip'
+ $path=Join-Path (Resolve-Path dist) 'Sadece-Discord-icin-GoodbyeDPI-CMD-win-x64.zip'
  $stream=[IO.File]::Create($path)
  try{
   $zip=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Create,$true,[Text.Encoding]::UTF8)
   try{
    foreach($rel in $files){
+    if($rel -eq 'readme.txt'){continue}
     [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,(Resolve-Path $rel).Path,"$title/"+$rel.Replace('\','/'))
    }
-   [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,(Resolve-Path "dist\$title.exe").Path,"$title/$title.exe")
-   $tip=$zip.CreateEntry("$title klasörünü masaüstüne çıkart.txt")
-   $writer=[IO.StreamWriter]::new($tip.Open(),[Text.UTF8Encoding]::new($true))
-   try{
-    $writer.WriteLine("$title klasörünü masaüstüne çıkartın.")
-    $writer.WriteLine("Klasördeki $title.exe dosyasını açın.")
-    $writer.WriteLine("Kurulum için sol alttaki yönetici düğmesini kullanın.")
-    $writer.WriteLine("Hizmet Windows ile otomatik başlar. Uygulamayı tekrar açmanız gerekmez.")
-    $writer.WriteLine("Hizmet C:\Program Files\Discord-Servis içine kurulur. Ayrıntılar readme.txt dosyasındadır.")
-   }finally{$writer.Dispose()}
   }finally{$zip.Dispose()}
  }finally{$stream.Dispose()}
 }finally{Pop-Location}

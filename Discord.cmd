@@ -82,7 +82,8 @@ function Check-Files($base=$root) {
 function Install-Files {
  Write-Host "Kurulum klasörü: $installDir" -ForegroundColor Cyan
  Write-Host 'Klasör yoksa oluşturulacak. Hizmet ve Discord listesi bu klasörden çalışacak.'
- $items=@('x86_64\goodbyedpi.exe','x86_64\WinDivert.dll','x86_64\WinDivert64.sys','discord-only.txt','Discord.cmd','readme.txt','licenses\LICENSE-getline.txt','licenses\LICENSE-goodbyedpi.txt','licenses\LICENSE-uthash.txt','licenses\LICENSE-windivert.txt')
+ $items=@('x86_64\goodbyedpi.exe','x86_64\WinDivert.dll','x86_64\WinDivert64.sys','discord-only.txt','Discord.cmd','licenses\LICENSE-getline.txt','licenses\LICENSE-goodbyedpi.txt','licenses\LICENSE-uthash.txt','licenses\LICENSE-windivert.txt')
+ if(Test-Path -LiteralPath (Join-Path $root 'readme.txt') -PathType Leaf){$items+='readme.txt'}
  foreach($rel in $items){
   if(!(Test-Path -LiteralPath (Join-Path $root $rel) -PathType Leaf)){throw "Paket eksik: $rel"}
  }
