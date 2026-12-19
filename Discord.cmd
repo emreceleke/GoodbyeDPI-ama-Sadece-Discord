@@ -263,7 +263,12 @@ try{
  if($env:dcMode -eq 'verify'){Check-Files;Write-Host 'Paket doğrulandı.';exit 0}
  while($true){
   Write-Host ''
-  Write-Host 'GoodbyeDPI ama sadece Discord' -ForegroundColor Cyan
+  Write-Host 'Sadece Discord için GoodbyeDPI' -ForegroundColor Cyan
+  Write-Host 'DPI ve DNS ayarları yalnızca listedeki Discord adreslerine uygulanır.'
+  Write-Host 'Diğer sitelerin trafiği yönlendirilmez. Ağ kartının DNS ayarları değişmez.'
+  Write-Host 'Hizmeti bir kez kurmanız yeterli. Windows ile otomatik başlar.'
+  Write-Host 'Bu programı tekrar açmanız gerekmez.'
+  Write-Host ''
   Write-Host "1  Profilleri dene ve hizmet kur ($installDir)"
   Write-Host '2  Servisi, DNS ayarlarını ve bağlantıyı kontrol et'
   Write-Host '3  GoodbyeDPI servisini ve Discord DNS kurallarını kaldır'

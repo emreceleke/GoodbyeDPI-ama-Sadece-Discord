@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference='Stop'
 Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase
-$asm=[Reflection.Assembly]::LoadFile((Resolve-Path 'dist\GoodbyeDPI ama sadece Discord.exe').Path)
+$asm=[Reflection.Assembly]::LoadFile((Resolve-Path 'dist\Sadece Discord için GoodbyeDPI.exe').Path)
 $type=$asm.GetType('Portable')
 $ui=[Activator]::CreateInstance($type)
 $w=$ui.win

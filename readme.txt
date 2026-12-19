@@ -1,7 +1,14 @@
-﻿GoodbyeDPI ama sadece Discord | Portable 1.0
+﻿Sadece Discord için GoodbyeDPI | Portable 1.0
 Windows x64 • .NET Framework 4.8
 
-GoodbyeDPI ama sadece Discord.exe dosyasını açın. Bağlantı kontrolü
+Hizmeti bir kez kurmanız yeterli. Windows her açıldığında hizmet otomatik
+başlar. Uygulamayı tekrar açmanız gerekmez.
+
+EXE ve CMD yalnızca listedeki Discord alan adlarına ve alt alanlarına DPI
+ayarlarını uygular. Sadece bu adreslerin DNS sorguları Google DNS’e (8.8.8.8)
+yönlendirilir. Diğer sitelerin trafiği ve ağ kartının DNS ayarları değişmez.
+
+Sadece Discord için GoodbyeDPI.exe dosyasını açın. Bağlantı kontrolü
 otomatik başlar. Ayrıntıları görmek için durum satırının üzerine gelin.
 
 Kurulum
@@ -12,7 +19,7 @@ Kurulum
 Kurucu C:\Program Files\Discord-Servis klasörüne gerekli dosyaları kopyalar.
 Mevcut GoodbyeDPI hizmetini kaldırıp profilleri dener. Deneme sırasında
 pencereyi kapatmayın. İptal ederseniz önceki hizmeti geri yüklemeyi dener.
-Yeni hizmet Windows ile başlar. Kurulumdan sonra ZIP ve çıkarılan klasör
+Kurulumdan sonra ZIP ve çıkarılan klasör
 silinebilir. Arayüzü tekrar kullanmak için EXE dosyasını saklayabilirsiniz.
 
 Kaldırma
@@ -22,11 +29,10 @@ Hizmet ve aracın eklediği DNS kuralları kaldırılır. Program dosyaları kal
 Alternatif olarak Discord.cmd dosyasını yönetici olarak açabilirsiniz.
 1 kurulum, 2 kontrol, 3 kaldırma, 0 çıkış içindir.
 
-Listelenen Discord alan adları ve alt alanları için Google DNS (8.8.8.8)
-kullanılır. Ağ kartının DNS ayarları değişmez.
+Sağ alttaki v1.0 bağlantısı https://github.com/emreceleke sayfasını açar.
 
 Kaynaklar
-https://github.com/emreceleke/GoodbyeDPI-ama-Sadece-Discord
+https://github.com/emreceleke/Sadece-Discord-icin-GoodbyeDPI
 https://github.com/cagritaskn/GoodbyeDPI-Turkey
 https://github.com/ValdikSS/GoodbyeDPI
 https://github.com/basil00/WinDivert

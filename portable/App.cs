@@ -21,13 +21,13 @@ using System.Runtime.InteropServices;
 using System.Windows.Interop;
 using Path=System.IO.Path;
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
-[assembly:AssemblyTitle("GoodbyeDPI ama sadece Discord")]
+[assembly:AssemblyTitle("Sadece Discord için GoodbyeDPI")]
 [assembly:AssemblyVersion("1.0.0.0")]
 [assembly:AssemblyFileVersion("1.0.0.0")]
 [assembly:AssemblyInformationalVersion("1.0")]
-[assembly:AssemblyProduct("GoodbyeDPI ama sadece Discord")]
+[assembly:AssemblyProduct("Sadece Discord için GoodbyeDPI")]
 public class Portable {
- const string Title="GoodbyeDPI ama sadece Discord";
+ const string Title="Sadece Discord için GoodbyeDPI";
  static readonly string[] Hosts={"discord.com","gateway.discord.gg","cdn.discordapp.com","updates.discord.com"};
  static readonly string[] Paths={"/api/v10/gateway","/?v=10&encoding=json","/embed/avatars/0.png","/distributions/app/manifests/latest?channel=stable&platform=win&arch=x64"};
  static readonly string[] Assets={@"x86_64\goodbyedpi.exe",@"x86_64\WinDivert.dll",@"x86_64\WinDivert64.sys","Discord.cmd","discord-only.txt","readme.txt",@"licenses\LICENSE-getline.txt",@"licenses\LICENSE-goodbyedpi.txt",@"licenses\LICENSE-uthash.txt",@"licenses\LICENSE-windivert.txt","Worker.ps1"};
@@ -61,6 +61,10 @@ public class Portable {
    if(admin||working)return;
    try{var proc=Process.Start(new ProcessStartInfo(Assembly.GetExecutingAssembly().Location){UseShellExecute=true,Verb="runas"});if(proc!=null)win.Close();}
    catch(System.ComponentModel.Win32Exception ex){note.Text=ex.NativeErrorCode==1223?"Yönetici izni verilmedi. Bağlantı kontrolü açık.":ex.Message;}
+  };
+  Get<Button>("version").Click+=(s,e)=>{
+   try{Process.Start(new ProcessStartInfo("https://github.com/emreceleke"){UseShellExecute=true});}
+   catch(Exception){MessageBox.Show(win,"Tarayıcı açılamadı. Adres: https://github.com/emreceleke",Title);}
   };
   Access(admin);
   timer.Interval=TimeSpan.FromSeconds(60);
@@ -125,7 +129,7 @@ public class Portable {
  }
  async Task Change(bool install){
   if(!admin||working)return;
-  var text=install?"Kurulum için şu klasör oluşturulacak veya mevcut klasör kullanılacak:\n\n"+Target+"\n\nVarsa GoodbyeDPI hizmeti kaldırılacak. Discord alan adları için Google DNS (8.8.8.8) ayarlanacak ve profiller denenecek. Bağlantı kısa süreliğine kesilebilir.\n\nDevam etmek istiyor musunuz?":"Kayıtlı GoodbyeDPI hizmeti ve bu aracın Discord DNS kuralları kaldırılacak. Program dosyaları korunacak.\n\nDevam etmek istiyor musunuz?";
+  var text=install?"Kurulum için şu klasör oluşturulacak veya mevcut klasör kullanılacak:\n\n"+Target+"\n\nVarsa GoodbyeDPI hizmeti kaldırılacak. Yalnızca listedeki Discord adresleri için Google DNS (8.8.8.8) ve DPI profilleri kullanılacak. Diğer sitelerin trafiği yönlendirilmeyecek. Bağlantı kısa süreliğine kesilebilir.\n\nDevam etmek istiyor musunuz?":"Kayıtlı GoodbyeDPI hizmeti ve bu aracın Discord DNS kuralları kaldırılacak. Program dosyaları korunacak.\n\nDevam etmek istiyor musunuz?";
   if(Ask(text,MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
   working=true;sequence++;Access(admin);Paint(null);status.IsEnabled=false;
   note.Text=install?"Kurulum hazırlanıyor…":"Hizmet ve DNS kuralları kaldırılıyor…";
@@ -169,7 +173,7 @@ public class Portable {
     proc.WaitForExit();
     if(final=="CANCEL"&&proc.ExitCode==2)return "Kurulum iptal edildi. Önceki ayarlar geri yüklendi.";
     if(proc.ExitCode!=0||final!=(test?"VERIFIED":"DONE"))throw new Exception(error!=""?error:err.Result!=""?err.Result:"İşlem doğrulanamadı.");
-    return action=="install"?"Hizmet kuruldu. Windows ile otomatik başlayacak.":"Hizmet ve Discord DNS kuralları kaldırıldı.";
+    return action=="install"?"Hizmet kuruldu. Windows ile otomatik başlar. Uygulamayı tekrar açmanız gerekmez.":"Hizmet ve Discord DNS kuralları kaldırıldı.";
    }
   }finally{
    foreach(string a in Assets)File.Delete(Path.Combine(stage,a));

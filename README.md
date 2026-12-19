@@ -1,22 +1,26 @@
-# GoodbyeDPI ama sadece Discord
+﻿# Sadece Discord için GoodbyeDPI
 
-Windows x64 için Discord bağlantısını kontrol eden, çalışan profilleri deneyip seçtiğiniz profili Windows hizmeti olarak kuran taşınabilir uygulama.
+**Hizmeti bir kez kurmanız yeterli.** Windows her açıldığında hizmet otomatik başlar. Uygulamayı tekrar açmanız gerekmez.
 
-**[Portable 1.0 indir](https://github.com/emreceleke/GoodbyeDPI-ama-Sadece-Discord/releases/tag/portable-v1.0)** · [Kullanım kılavuzu](readme.txt)
+EXE ve CMD aynı Discord listesini kullanır. DPI işlemleri yalnızca listedeki Discord alan adlarına ve alt alanlarına uygulanır. Yalnızca bu adreslerin DNS sorguları Google DNS’e yönlendirilir. Diğer sitelerin trafiği yönlendirilmez, ağ kartınızın DNS ayarları değişmez.
 
-![GoodbyeDPI ama sadece Discord 1.0 arayüzü](portable/preview.png)
+**[Portable 1.0 indir](https://github.com/emreceleke/Sadece-Discord-icin-GoodbyeDPI/releases/latest)** · [Kullanım kılavuzu](readme.txt)
+
+![Sadece Discord için GoodbyeDPI 1.0 arayüzü](portable/preview.png)
 
 ## Kullanım
 
-1. Sürüm sayfasından tek EXE’yi indirin veya ZIP’i açıp **GoodbyeDPI ama sadece Discord.exe** dosyasını çalıştırın. Bağlantı kontrolü otomatik başlar.
+1. Sürüm sayfasından tek EXE’yi indirin veya ZIP’i açıp **Sadece Discord için GoodbyeDPI.exe** dosyasını çalıştırın. Bağlantı kontrolü otomatik başlar.
 2. Kurulum için sol alttaki **Yönetici olarak başlatın** düğmesine tıklayın.
 3. **Profilleri dene ve hizmeti kur** düğmesiyle kurulumu başlatın. Klasör oluşturma ve profil seçimini onaylayın.
 
 Kurulum varsa mevcut GoodbyeDPI hizmetini kaldırır ve bağlantıyı geçici olarak kesebilir. İptal ederseniz önceki hizmeti geri yüklemeyi dener. Test sırasında pencereyi kapatmayın.
 
-Hizmet dosyaları `C:\Program Files\Discord-Servis` içine kopyalanır. Windows açıldığında hizmet kendiliğinden başlar. ZIP ve çıkardığınız klasörü silebilirsiniz. Arayüzü tekrar kullanmak için EXE’yi saklayın.
+Hizmet dosyaları `C:\Program Files\Discord-Servis` içine kopyalanır. ZIP ve çıkardığınız klasörü silebilirsiniz. Arayüzü tekrar kullanmak için EXE’yi saklayın.
 
 Kaldırma düğmesi, onayınızla kayıtlı GoodbyeDPI hizmetini ve bu aracın DNS kurallarını kaldırır. Program dosyaları yerinde kalır.
+
+Uygulamanın sağ alt köşesindeki **v1.0** bağlantısı [geliştiricinin GitHub profilini](https://github.com/emreceleke) açar.
 
 ## Bağlantı kontrolü
 
